@@ -32,7 +32,93 @@ main{max-width:1000px;margin:auto;padding:26px 18px 44px}
 .note{border:1px solid #8f3027;background:linear-gradient(120deg,rgba(169,21,37,.16),rgba(191,145,72,.08));padding:16px;border-radius:14px;text-align:center}
 footer{border-top:1px solid #6d4b25;color:#c9bda8;text-align:center;padding:22px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-.site-wordmark{font-size:clamp(36px,8vw,64px);font-weight:1000;letter-spacing:4px;color:#ffe8a6;text-shadow:0 2px 10px #a91525,0 0 20px rgba(214,173,98,.4);margin:0 auto 12px}</style></head><body>
+.site-wordmark{font-size:clamp(36px,8vw,64px);font-weight:1000;letter-spacing:4px;color:#ffe8a6;text-shadow:0 2px 10px #a91525,0 0 20px rgba(214,173,98,.4);margin:0 auto 12px}
+/* SHOWS PAGE — refined, lightweight luxury card system */
+main{max-width:940px;padding:30px 18px 52px}
+.note{
+  position:relative!important;overflow:hidden!important;
+  margin:0 auto 26px!important;padding:25px clamp(20px,4vw,34px)!important;
+  border:1px solid rgba(232,197,119,.82)!important;border-radius:22px!important;
+  background:linear-gradient(145deg,#241a0d 0%,#120e09 58%,#0b0907 100%)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,239,195,.12)!important;
+  color:#fff2d2!important;font-size:clamp(17px,2.4vw,20px)!important;
+}
+.note strong{display:block;color:#ffe8a6;letter-spacing:.35px;font-size:clamp(17px,2.5vw,21px);line-height:1.5}
+.note p{margin:12px 0 0;color:#e8dfcf;line-height:1.7}
+.show-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  margin:20px 0!important;padding:clamp(23px,4.2vw,34px)!important;
+  border:1px solid rgba(214,173,98,.78)!important;border-radius:22px!important;
+  background:linear-gradient(135deg,#21190f 0%,#151008 48%,#0c0907 100%)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,240,200,.10)!important;
+  animation:none!important;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+.show-card:before{
+  content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+  left:0!important;top:20px!important;bottom:20px!important;width:4px!important;
+  border:0!important;border-radius:0 5px 5px 0!important;padding:0!important;
+  background:linear-gradient(180deg,#fff0b3,#d6ad62 55%,#8d5d24)!important;
+  box-shadow:0 0 12px rgba(214,173,98,.42)!important;animation:none!important;filter:none!important;
+}
+.show-card:after{
+  content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+  top:-95px!important;right:-75px!important;left:auto!important;bottom:auto!important;
+  width:230px!important;height:230px!important;border:1px solid rgba(214,173,98,.12)!important;
+  border-radius:50%!important;padding:0!important;
+  background:radial-gradient(circle,rgba(214,173,98,.10),transparent 68%)!important;
+  box-shadow:0 0 0 18px rgba(214,173,98,.025),0 0 0 38px rgba(214,173,98,.018)!important;
+  animation:none!important;filter:none!important;pointer-events:none!important;
+}
+.show-card>*{position:relative!important;z-index:1!important}
+.show-card:hover{transform:translateY(-2px)!important;border-color:#f0d38f!important;box-shadow:0 16px 34px rgba(0,0,0,.4),0 0 18px rgba(214,173,98,.13),inset 0 1px 0 rgba(255,240,200,.14)!important}
+.show-kicker{
+  display:inline-flex!important;align-items:center!important;min-height:30px!important;
+  padding:5px 12px!important;margin:0 0 5px!important;border:1px solid rgba(214,173,98,.38)!important;
+  border-radius:999px!important;background:rgba(214,173,98,.075)!important;
+  color:#e4c47e!important;font-size:11px!important;font-weight:900!important;
+  letter-spacing:1.45px!important;text-transform:uppercase!important;
+}
+.show-card h2{
+  margin:7px 0 13px!important;color:#fff0c5!important;
+  font-size:clamp(25px,4.5vw,35px)!important;line-height:1.18!important;
+  letter-spacing:-.45px!important;text-shadow:0 2px 14px rgba(214,173,98,.14)!important;
+}
+.show-time{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;
+  margin:0 0 15px!important;padding:8px 14px!important;
+  border:1px solid rgba(214,173,98,.48)!important;border-radius:999px!important;
+  background:linear-gradient(100deg,rgba(214,173,98,.14),rgba(169,21,37,.10))!important;
+  color:#ffe8a6!important;font-size:14px!important;font-weight:900!important;letter-spacing:.2px!important;
+}
+.show-time:before{content:"◷";font-size:15px;color:#f0d18a}
+.show-card p{max-width:760px!important;margin:12px 0!important;color:#e9e0d1!important;font-size:16px!important;line-height:1.78!important}
+.show-card p strong{color:#fff0ca!important;font-weight:800!important}
+.show-card ul{margin:15px 0 0!important;padding:0!important;list-style:none!important;display:grid!important;gap:9px!important}
+.show-card li{
+  position:relative!important;margin:0!important;padding:10px 13px 10px 34px!important;
+  border:1px solid rgba(214,173,98,.17)!important;border-radius:11px!important;
+  background:rgba(255,240,200,.035)!important;color:#e9e0d1!important;line-height:1.55!important;
+}
+.show-card li:before{content:"✦";position:absolute;left:13px;top:10px;color:#d6ad62;font-size:13px}
+.show-card li::marker{content:""}
+.show-card li strong{color:#fff0ca!important}
+.nav a{transition:background .18s ease,border-color .18s ease,transform .18s ease!important}
+.nav a:hover,.nav a:focus-visible{border-color:#ffe8a6!important;transform:translateY(-1px);outline:none;box-shadow:0 0 0 3px rgba(214,173,98,.16),0 0 16px rgba(214,173,98,.24)!important}
+.nav a:focus-visible{outline:2px solid #ffe8a6!important;outline-offset:3px!important}
+@media(max-width:600px){
+ main{padding:22px 14px 38px!important}
+ .note{padding:21px 18px!important;border-radius:18px!important;margin-bottom:20px!important}
+ .show-card{padding:23px 19px 24px!important;margin:16px 0!important;border-radius:19px!important}
+ .show-card:before{top:17px!important;bottom:17px!important}
+ .show-card h2{font-size:26px!important}
+ .show-card p{font-size:15.5px!important;line-height:1.72!important}
+ .show-card ul{gap:8px!important}
+ .show-card li{padding:10px 11px 10px 31px!important}
+}
+@media(hover:none){.show-card:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.show-card,.nav a{transition:none!important}}
+
+</style></head><body>
 <header class="page-hero"><div class="about-logo-wrap"><img class="about-logo" src="C1BE94DC-96BF-40A3-BF5A-31E60C6C5478.png" alt="LIVE WIRE official circular master logo"></div><h1 class="page-title">OUR SHOWS</h1><p class="page-tag">MUSIC • LIVE • BROADCASTING</p><nav class="nav"><a href="index.html">Home</a><a href="index.html#listen-live">Listen Live</a><a href="about.html">About LIVE WIRE</a></nav></header>
 <main><div class="note"><strong>LIVE WIRE — YOUR HOME FOR GREAT MUSIC</strong><p>Join DJ Disco Dan for live shows, favourite tunes, requests and plenty of musical memories.</p></div>
 <article class="show-card"><div class="show-kicker">Monday nights · DJ Disco Dan</div><h2>The Monday Music Lounge</h2><p class="show-time">Every Monday · 7:30pm</p><p><strong>A chilled start to your week — with music for every mood.</strong></p><p>Join DJ Disco Dan for a relaxed Monday evening of great music, good chat, listener requests and musical memories. Expect favourites from across the decades, from feel-good classics and disco gems to dancefloor anthems and anything else that takes your fancy. Chilled in mood, not limited to slow songs!</p></article>
