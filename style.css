@@ -1014,3 +1014,40 @@ button,input[type="button"],input[type="submit"],.game-button,.quiz-button{
 @media(prefers-reduced-motion:reduce) {
   .nav-actions .btn,.hero .listen-cta {animation:none!important}
 }
+
+/* Compact responsive homepage navigation: tidy grid without changing button styling */
+.nav-actions{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  width:min(100%,680px)!important;
+  margin:20px auto 0!important;
+  padding:0 16px!important;
+  box-sizing:border-box!important;
+  justify-content:initial!important;
+  align-items:stretch!important;
+}
+.nav-actions .btn,
+.nav-actions a.btn{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:48px!important;
+  margin:0!important;
+  padding:10px 8px!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  font-size:clamp(12px,3.5vw,16px)!important;
+  line-height:1.2!important;
+}
+.nav-actions .btn:nth-child(3){
+  grid-column:1 / -1!important;
+}
+@media(min-width:760px){
+  .nav-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .nav-actions .btn:nth-child(3){grid-column:auto!important}
+}
+
