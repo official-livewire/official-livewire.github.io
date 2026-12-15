@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09070b">
+<title>LIVE WIRE | Control Room Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#09070b;--panel:#151017;--panel2:#1d121a;--red:#b51232;--red2:#f02b4d;--gold:#d6ad57;--muted:#b9acb1;--line:rgba(214,173,87,.25);--green:#58c58a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3a101d 0,transparent 45%),var(--bg);color:#fff;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:24px 18px 18px;text-align:center;border-bottom:1px solid var(--line);background:rgba(10,7,11,.72)}
+.logo{width:72px;height:72px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;margin:0 auto 10px;background:linear-gradient(145deg,#7b1027,#170a10);box-shadow:0 0 22px #8c173b66;color:var(--gold);font-weight:1000;font-size:23px;letter-spacing:-2px}
+.brand{font-weight:1000;letter-spacing:3px;font-size:27px}.strap{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;margin-top:3px}
+main{max-width:760px;margin:0 auto;padding:18px 14px 40px}.preview{border:1px solid #a87832;background:#241a10;color:#f2d99f;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:16px}.preview strong{display:block;letter-spacing:1px;margin-bottom:3px}
+.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 8px 26px #0005}
+.panel h2{font-size:15px;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 13px;color:var(--gold)}
+.statusrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{font-size:11px;font-weight:900;letter-spacing:1px;border:1px solid #806b47;color:#e8cf98;border-radius:99px;padding:6px 10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777;margin-right:6px}
+.showname{font-size:25px;font-weight:900;margin:8px 0 2px}.sub{color:var(--muted);font-size:13px}
+.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode{border:1px solid var(--line);border-radius:12px;padding:14px;background:#100c12}.mode strong{display:block;margin-bottom:4px}.mode small{color:var(--muted)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.control{min-height:56px;border:1px solid #a52a48;border-radius:12px;background:linear-gradient(110deg,#5e1027,#29101d);color:white;font-weight:850;font-size:14px;padding:12px}.control.secondary{border-color:#806b47;background:linear-gradient(110deg,#352817,#1d1711)}.control.danger{border-color:#b52c38;background:linear-gradient(110deg,#681320,#310b13)}.control:disabled{opacity:.48;filter:saturate(.55)}
+.note{color:var(--muted);font-size:12px;margin:11px 0 0}
+.schedule{display:grid;gap:9px}.day{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#100c12;border:1px solid #ffffff12;border-radius:10px}.day b{font-size:14px}.day span{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:#827780;font-size:11px;padding:20px}
+@media(min-width:600px){main{padding-top:26px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.grid2 .panel{margin:0}}
+</style>
+</head>
+<body>
+<header><div class="logo" aria-label="LIVE WIRE initials">LW</div><div class="brand">LIVE WIRE</div><div class="strap">MUSIC • LIVE • BROADCASTING</div></header>
+<main>
+<div class="preview"><strong>PRIVATE CONTROL ROOM — PREVIEW</strong>This draft is not connected to your radio controls or login yet. All controls are deliberately disabled until secure authentication and the private backend are in place.</div>
+<section class="panel">
+ <div class="statusrow"><h2>Broadcast status</h2><span class="pill"><i class="dot"></i>NOT CONNECTED</span></div>
+ <div class="showname">Awaiting live connection</div><div class="sub">Automatic stream detection will appear here once connected.</div>
+</section>
+<div class="grid2">
+<section class="panel">
+ <h2>Control mode</h2>
+ <div class="modegrid"><div class="mode"><strong>Automatic</strong><small>Website follows the published schedule and stream status.</small></div><div class="mode"><strong>Manual</strong><small>Admin-selected show/status overrides the public display.</small></div></div>
+ <p class="note">Automatic will be the default. Manual overrides will remain active until you choose Reset to Automatic.</p>
+</section>
+<section class="panel">
+ <h2>Current website show</h2>
+ <div class="showname">No show selected</div><div class="sub">The selected show will be displayed on the public homepage only.</div>
+</section>
+</div>
+<section class="panel">
+ <h2>Manual controls</h2>
+ <div class="controls">
+  <button class="control" disabled>Set current show</button>
+  <button class="control" disabled>Skip to next show</button>
+  <button class="control danger" disabled>Force website off air</button>
+  <button class="control secondary" disabled>Reset to automatic</button>
+ </div>
+ <p class="note">These controls will change the website display only. They will not stop, start, or alter VirtualDJ, Caster.fm, Icecast, or your broadcast equipment.</p>
+</section>
+<section class="panel">
+ <h2>Regular show schedule</h2>
+ <div class="schedule">
+  <div class="day"><b>Wednesday</b><span>Wednesday Wire</span></div>
+  <div class="day"><b>Friday</b><span>Feel Good Friday</span></div>
+  <div class="day"><b>Saturday</b><span>Saturday Night Gold</span></div>
+ </div>
+ <p class="note">A schedule editor will be added after the secure backend is connected. Temporary and special shows can be entered without changing the regular weekly pattern.</p>
+</section>
+<footer>LIVE WIRE • ADMIN PREVIEW • NOT PUBLICLY DEPLOYED</footer>
+</main>
+</body></html>
