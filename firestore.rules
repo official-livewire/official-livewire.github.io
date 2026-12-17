@@ -42,6 +42,65 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+
+    match /popUpShows/{showId} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll(['title','date','startTime','endTime','createdAt','createdBy'])
+        && request.resource.data.keys().hasOnly(['title','date','startTime','endTime','createdAt','createdBy'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 80
+        && request.resource.data.date is string
+        && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}
+      allow read: if isApproved();
+      allow create: if isApproved()
+        && request.resource.data.keys().hasOnly(['text','uid','name','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 1000
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 120;
+      allow update, delete: if isAdmin();
+    }
+  }
+})
+        && request.resource.data.startTime is string
+        && request.resource.data.startTime.matches('^([01][0-9]|2[0-3]):[0-5][0-9]
+      allow read: if isApproved();
+      allow create: if isApproved()
+        && request.resource.data.keys().hasOnly(['text','uid','name','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 1000
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 120;
+      allow update, delete: if isAdmin();
+    }
+  }
+})
+        && request.resource.data.endTime is string
+        && request.resource.data.endTime.matches('^([01][0-9]|2[0-3]):[0-5][0-9]
+      allow read: if isApproved();
+      allow create: if isApproved()
+        && request.resource.data.keys().hasOnly(['text','uid','name','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 1000
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 120;
+      allow update, delete: if isAdmin();
+    }
+  }
+})
+        && request.resource.data.createdBy == request.auth.token.email;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
     match /messages/{messageId} {
       allow read: if isApproved();
       allow create: if isApproved()
