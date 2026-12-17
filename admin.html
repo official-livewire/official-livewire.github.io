@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09070b">
+<title>LIVE WIRE | Control Dashboard</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:dark;--bg:#09070b;--panel:#171017;--panel2:#21131b;--red:#a91532;--red2:#d51d43;--gold:#d6ad62;--cream:#fff0c8;--muted:#bdb0b5;--line:rgba(214,173,98,.27);--green:#5bc58c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -12%,#4a1021 0,transparent 44%),var(--bg);color:#fff;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{padding:23px 16px 18px;text-align:center;border-bottom:1px solid var(--line);background:#09070bd9}
+.logo{display:block;width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);margin:0 auto 10px;box-shadow:0 0 22px #c18a3b55}
+.brand{font-weight:1000;letter-spacing:3px;font-size:26px}.strap{color:var(--gold);font-size:11px;font-weight:850;letter-spacing:2px}
+main{width:min(850px,100%);margin:auto;padding:18px 14px 40px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:18px;margin:13px 0;box-shadow:0 8px 26px #0005}
+h1,h2,h3{margin-top:0}h1{font-size:23px;margin-bottom:4px}h2{font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}h3{font-size:17px;margin-bottom:5px}
+.muted,.hint{color:var(--muted)}.hint{font-size:12px}.notice{padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#24180f;color:#f5dfae;font-size:13px;margin:12px 0}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #755735;background:#0d0a0d;color:#fff;margin:6px 0 13px}
+label{display:block;font-weight:750;color:#eadfcf;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 16px;border:1px solid #bd9148;border-radius:12px;background:linear-gradient(110deg,#641329,#32131d);color:white;font-weight:850;text-decoration:none}
+.btn.secondary{background:#171117;border-color:#705a42}.btn:disabled{opacity:.45;cursor:not-allowed}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;min-height:126px;padding:17px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#28131d,#120d12);color:#fff;text-decoration:none}
+.tile:active{transform:scale(.99)}.tile .symbol{font-size:25px}.tile strong{font-size:16px}.tile small{font-size:12px;color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;color:#f2dfb6;font-size:11px;font-weight:900;letter-spacing:.7px}
+.dot{width:8px;height:8px;border-radius:50%;background:#a58b65}
+.schedule{display:grid;gap:9px}.day{display:flex;justify-content:space-between;gap:12px;padding:12px;background:#100c12;border:1px solid #ffffff12;border-radius:11px}.day span{color:var(--muted);text-align:right}
+.panel-actions{display:flex;gap:9px;flex-wrap:wrap}.back{border:0;background:transparent;color:var(--gold);padding:0 0 14px;font-weight:800}
+footer{text-align:center;color:#827780;font-size:11px;padding:20px}
+@media(max-width:520px){main{padding:14px 12px 32px}.card{padding:15px}.grid{gap:9px}.tile{min-height:118px;padding:13px}.brand{font-size:23px}.day{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+<img class="logo" src="C1BE94DC-96BF-40A3-BF5A-31E60C6C5478.png" alt="LIVE WIRE official logo">
+<div class="brand">LIVE WIRE</div><div class="strap">MUSIC • LIVE • BROADCASTING</div>
+</header>
+<main>
+<section id="loginCard" class="card">
+<h1>Control Dashboard</h1><p class="muted">Private access for LIVE WIRE administration.</p>
+<div id="loginMessage" class="notice" role="status">Sign in with your administrator account to continue.</div>
+<label for="email">Email address</label><input id="email" type="email" autocomplete="username" placeholder="Admin email">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password">
+<button class="btn" id="signIn">Sign in</button>
+</section>
+<section id="dashboard" class="hidden">
+<div class="card">
+<div class="topline"><div><h1>Good to see you</h1><div class="muted" id="signedInAs">LIVE WIRE Administrator</div></div><span class="status"><i class="dot"></i> PRIVATE AREA</span></div>
+<p class="hint">Your main LIVE WIRE controls, together in one place.</p>
+</div>
+<div class="grid">
+<button class="tile" data-page="website"><span class="symbol">🌐</span><strong>Website</strong><small>On-air display and website controls</small></button>
+<a class="tile" href="social.html"><span class="symbol">👥</span><strong>Social</strong><small>Member approvals, members and chat</small></a>
+<button class="tile" data-page="shows"><span class="symbol">🎙️</span><strong>Shows</strong><small>Regular shows and weekly schedule</small></button>
+<button class="tile" data-page="settings"><span class="symbol">⚙️</span><strong>Settings</strong><small>Account and dashboard access</small></button>
+</div>
+<section id="page-home" class="card">
+<h2>Quick view</h2><div class="topline"><div><strong>LIVE WIRE website</strong><div class="muted">Your public website remains separate from these admin tools.</div></div><span class="status"><i class="dot"></i> CONTROL LINK NOT CONNECTED</span></div>
+<p class="hint">This first dashboard draft is a safe front end. Website switches will only be enabled after a secure backend is connected and tested.</p>
+</section>
+<section id="page-website" class="card hidden">
+<button class="back" data-home>← Dashboard</button><h1>Website controls</h1>
+<div class="notice"><strong>Not connected yet.</strong><br>These controls are deliberately inactive until the secure website-control service is built and tested. Nothing here changes your broadcast or stream.</div>
+<h2>Website display</h2><div class="status"><i class="dot"></i> AWAITING SECURE CONNECTION</div>
+<p class="muted">Planned controls: Automatic mode, choose current show, skip to next show, force website off air and Reset to Automatic.</p>
+<p class="hint">These will change the public website display only. They will never start, stop or alter VirtualDJ, Caster.fm, Icecast, your mixer or broadcasting equipment.</p>
+<div class="panel-actions"><button class="btn" disabled>Set current show</button><button class="btn" disabled>Skip to next show</button><button class="btn secondary" disabled>Force off air</button><button class="btn secondary" disabled>Reset to automatic</button></div>
+</section>
+<section id="page-shows" class="card hidden">
+<button class="back" data-home>← Dashboard</button><h1>Shows & schedule</h1><p class="muted">Your regular LIVE WIRE nights.</p>
+<div class="schedule"><div class="day"><strong>Wednesday</strong><span>Wednesday Wire · around 8pm</span></div><div class="day"><strong>Friday</strong><span>Feel Good Friday · 7:30pm</span></div><div class="day"><strong>Saturday</strong><span>Saturday Night Gold · 7:30pm</span></div></div>
+<div class="notice">The schedule editor will be connected later. Special shows can be added without changing your regular weekly pattern.</div>
+</section>
+<section id="page-settings" class="card hidden">
+<button class="back" data-home>← Dashboard</button><h1>Settings</h1><p class="muted">Signed in securely as <strong id="accountEmail"></strong>.</p>
+<div class="notice">This dashboard uses your existing LIVE WIRE Firebase administrator sign-in. Your password is not stored in this page.</div>
+<button class="btn secondary" id="signOut">Sign out</button>
+</section>
+</section>
+<footer>LIVE WIRE • PRIVATE CONTROL DASHBOARD • DRAFT</footer>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyCUL0CpvxPaZRdjn-hsQRSaDrjEFsr3IcY",authDomain:"live-wire-social.firebaseapp.com",projectId:"live-wire-social",storageBucket:"live-wire-social.firebasestorage.app",messagingSenderId:"685243084488",appId:"1:685243084488:web:20ba86de01811b30233ffd"};
+const ADMIN_EMAIL="dlyons184@googlemail.com";
+const app=initializeApp(firebaseConfig),auth=getAuth(app);
+const $=id=>document.getElementById(id);
+function message(text){$("loginMessage").textContent=text}
+function showPage(name){["home","website","shows","settings"].forEach(p=>$("page-"+p).classList.toggle("hidden",p!==name))}
+$("signIn").addEventListener("click",async()=>{message("Signing in…");$("signIn").disabled=true;try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){message(e.message)}finally{$("signIn").disabled=false}});
+$("signOut").addEventListener("click",()=>signOut(auth));
+document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+document.querySelectorAll("[data-home]").forEach(btn=>btn.addEventListener("click",()=>showPage("home")));
+onAuthStateChanged(auth,async user=>{if(!user){$("loginCard").classList.remove("hidden");$("dashboard").classList.add("hidden");return}await user.reload();user=auth.currentUser;if(user.email?.toLowerCase()!==ADMIN_EMAIL||!user.emailVerified){await signOut(auth);message("This account is not authorised. Sign in with the verified LIVE WIRE administrator account.");return}$("loginCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("signedInAs").textContent=user.email;$("accountEmail").textContent=user.email;showPage("home")});
+</script>
+</body>
+</html>
