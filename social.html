@@ -6,7 +6,7 @@
 <meta name="description" content="Join LIVE WIRE SOCIAL. Register, get verified and approved, and chat with other members.">
 <link rel="stylesheet" href="style.css">
 <style>
-:root{color-scheme:dark}body{background:radial-gradient(ellipse at 50% 0,rgba(169,21,37,.18),transparent 48%),#080706;color:#f7f0e3;font-family:Arial,sans-serif;margin:0}.lw-wrap{max-width:900px;margin:auto;padding:22px 16px 50px}.lw-head{text-align:center;padding:24px 12px}.lw-head img{width:min(180px,48vw);border-radius:50%;box-shadow:0 0 18px #bd9148}.lw-tag{color:#ffe8a6;letter-spacing:2px;font-weight:bold}.lw-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}.lw-nav a,.lw-btn{display:inline-block;padding:11px 17px;border-radius:30px;border:1px solid #bd9148;background:linear-gradient(110deg,#4c1715,#6c431b,#24160d);color:white;text-decoration:none;font-weight:bold;cursor:pointer}.lw-card{background:linear-gradient(145deg,#21170e,#0d0907);border:1px solid rgba(214,173,98,.65);border-radius:17px;padding:20px;margin:16px 0;box-shadow:0 0 16px rgba(214,173,98,.12)}h1,h2,h3{color:#ffe8a6}input,textarea{box-sizing:border-box;width:100%;padding:12px;margin:6px 0 13px;border:1px solid #80613a;border-radius:9px;background:#100d0a;color:#fff;font:inherit}label{display:block;color:#e7d9bf;font-weight:bold}button:disabled{opacity:.5;cursor:not-allowed}.muted{color:#c9bda8}.notice{padding:12px;border-radius:10px;background:#20170e;border:1px solid #bd9148;margin:12px 0}.hidden{display:none!important}.chat-log{height:340px;overflow:auto;background:#090807;border:1px solid #624a2c;border-radius:10px;padding:12px;margin:12px 0}.msg{padding:8px 10px;border-bottom:1px solid #382a1a;overflow-wrap:anywhere}.msg strong{color:#ffe8a6}.inline{display:flex;gap:8px;align-items:center}.inline input{margin:0}.small{font-size:13px}.admin-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #49351f}@media(max-width:560px){.lw-card{padding:15px}.inline{align-items:stretch;flex-direction:column}}
+:root{color-scheme:dark}body{background:radial-gradient(ellipse at 50% 0,rgba(169,21,37,.18),transparent 48%),#080706;color:#f7f0e3;font-family:Arial,sans-serif;margin:0}.lw-wrap{max-width:900px;margin:auto;padding:22px 16px 50px}.lw-head{text-align:center;padding:24px 12px}.lw-head img{width:min(180px,48vw);border-radius:50%;box-shadow:0 0 18px #bd9148}.lw-tag{color:#ffe8a6;letter-spacing:2px;font-weight:bold}.lw-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}.lw-nav a,.lw-btn{display:inline-block;padding:11px 17px;border-radius:30px;border:1px solid #bd9148;background:linear-gradient(110deg,#4c1715,#6c431b,#24160d);color:white;text-decoration:none;font-weight:bold;cursor:pointer}.lw-card{background:linear-gradient(145deg,#21170e,#0d0907);border:1px solid rgba(214,173,98,.65);border-radius:17px;padding:20px;margin:16px 0;box-shadow:0 0 16px rgba(214,173,98,.12)}h1,h2,h3{color:#ffe8a6}input,textarea{box-sizing:border-box;width:100%;padding:12px;margin:6px 0 13px;border:1px solid #80613a;border-radius:9px;background:#100d0a;color:#fff;font:inherit}label{display:block;color:#e7d9bf;font-weight:bold}button:disabled{opacity:.5;cursor:not-allowed}.muted{color:#c9bda8}.notice{padding:12px;border-radius:10px;background:#20170e;border:1px solid #bd9148;margin:12px 0}.hidden{display:none!important}.chat-log{height:340px;overflow:auto;background:#090807;border:1px solid #624a2c;border-radius:10px;padding:12px;margin:12px 0}.msg{padding:8px 10px;border-bottom:1px solid #382a1a;overflow-wrap:anywhere}.msg strong{color:#ffe8a6}.inline{display:flex;gap:8px;align-items:center}.inline input{margin:0}.small{font-size:13px}.admin-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #49351f}.admin-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.admin-stat{padding:16px;border:1px solid #80613a;border-radius:12px;background:#120d09}.admin-stat strong{display:block;font-size:28px;color:#ffe8a6}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.admin-tabs button[aria-pressed="true"]{outline:2px solid #ffe8a6}.admin-list{margin-top:12px}.admin-empty{padding:14px;border:1px dashed #80613a;border-radius:10px;color:#c9bda8}@media(max-width:560px){.lw-card{padding:15px}.inline{align-items:stretch;flex-direction:column}}
 </style>
 <style id="lw-funday-sunday-style">
 .lw-funday-sunday{position:relative;z-index:10000;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px 14px;padding:12px 16px;text-align:center;background:linear-gradient(100deg,#100907,#2b0b10 48%,#100907);border-bottom:1px solid #d6ad62;box-shadow:0 0 16px rgba(214,173,98,.24),inset 0 -1px 0 rgba(255,255,255,.06);color:#fff0c2;font:800 14px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.7px}
@@ -32,7 +32,7 @@
 <div id="pendingPanel" class="notice hidden">Your email is verified. Your membership is awaiting approval by LIVE WIRE admin. This page will update when your account is approved.</div>
 <div id="unverifiedPanel" class="notice hidden">Please verify your email using the link we sent you, then return here and sign in again.</div>
 <div id="chatPanel" class="hidden"><div id="socialLiveStatus" class="notice" aria-live="polite">Checking LIVE WIRE on-air status…</div><h2>Members' chat</h2><p class="muted small">Please keep chat friendly and respectful. Messages are visible to approved members.</p><div id="chatNotice" class="notice" role="status">Chat is ready.</div><div id="chatLog" class="chat-log" aria-live="polite"></div><form id="chatForm" class="inline"><input id="chatInput" maxlength="1000" required placeholder="Write a message…"><button class="lw-btn" type="submit">Send</button></form></div>
-<div id="adminPanel" class="hidden"><hr style="border-color:#49351f"><h2>Admin — membership approvals</h2><p class="muted small">Approve genuine member accounts here. Only the configured admin email can see this panel.</p><div id="pendingMembers">Loading membership requests…</div></div>
+<div id="adminPanel" class="hidden"><hr style="border-color:#49351f"><p><a class="lw-btn" href="admin.html">← Back to LIVE WIRE Control Dashboard</a></p><h2>LIVE WIRE SOCIAL — Admin Dashboard</h2><p class="muted small">Private membership control panel. Only the configured administrator can see this area.</p><div class="admin-stats"><div class="admin-stat"><span class="muted small">Waiting for approval</span><strong id="pendingCount">—</strong></div><div class="admin-stat"><span class="muted small">Approved members</span><strong id="approvedCount">—</strong></div></div><div class="admin-tabs"><button class="lw-btn" id="showPendingBtn" type="button" aria-pressed="true">Waiting for Approval</button><button class="lw-btn" id="showApprovedBtn" type="button" aria-pressed="false">Approved Members</button></div><div id="pendingMembers" class="admin-list">Loading membership requests…</div><div id="approvedMembers" class="admin-list hidden">Loading approved members…</div><p id="adminDataNote" class="muted small" role="status"></p></div>
 </section>
 </main>
 <footer style="text-align:center;color:#c9bda8;padding:22px;border-top:1px solid #604629">© <span class="lw-current-year">2026</span> LIVE WIRE · MUSIC • LIVE • BROADCASTING</footer>
@@ -54,7 +54,58 @@ $("logoutBtn").onclick=()=>signOut(auth);
 $("chatForm").onsubmit=async e=>{e.preventDefault();const message=$("chatInput").value.trim();if(!message||!currentUser)return;try{chatSay("Sending message…");await addDoc(collection(db,"messages"),{text:message,uid:currentUser.uid,name:currentUser.displayName||currentUser.email,createdAt:serverTimestamp()});$("chatInput").value="";chatSay("Message sent. It will appear in the chat below.")}catch(err){chatSay("Message could not be sent: "+err.message)}};
 function startChat(){if(stopChat)stopChat();const q=query(collection(db,"messages"),orderBy("createdAt","desc"),limit(100));stopChat=onSnapshot(q,snap=>{const log=$("chatLog");log.replaceChildren();[...snap.docs].reverse().forEach(d=>{const v=d.data(),row=document.createElement("div"),who=document.createElement("strong"),body=document.createElement("span");row.className="msg";who.textContent=(v.name||"Member")+" · ";body.textContent=v.text||"";row.append(who,body);if(isCurrentAdmin){const del=document.createElement("button");del.type="button";del.className="lw-btn";del.textContent="Delete";del.style.marginLeft="10px";del.style.padding="5px 10px";del.onclick=async()=>{if(!confirm("Delete this chat message?"))return;del.disabled=true;try{await deleteDoc(doc(db,"messages",d.id));chatSay("Test message deleted.")}catch(e){chatSay("Could not delete message: "+e.message);del.disabled=false}};row.append(del)}log.append(row)});log.scrollTop=log.scrollHeight},e=>chatSay("Chat connection error: "+e.message))}
 function stopAdmin(){if(stopMembers){stopMembers();stopMembers=null}}
-function startAdmin(){stopAdmin();const q=query(collection(db,"users"),orderBy("createdAt","desc"),limit(100));stopMembers=onSnapshot(q,snap=>{const target=$("pendingMembers");target.replaceChildren();let count=0;snap.forEach(d=>{const v=d.data();if(v.approved||d.id===currentUser.uid)return;count++;const row=document.createElement("div");row.className="admin-row";const info=document.createElement("span");info.textContent=(v.displayName||"Member")+" — "+(v.email||"");const btn=document.createElement("button");btn.className="lw-btn";btn.textContent="Approve";btn.onclick=async()=>{btn.disabled=true;try{await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js").then(async m=>m.updateDoc(doc(db,"users",d.id),{approved:true,approvedAt:serverTimestamp()}))}catch(e){say("Approval failed: "+e.message);btn.disabled=false}};row.append(info,btn);target.append(row)});if(!count)target.textContent="No membership requests waiting for approval."},e=>say("Admin list error: "+e.message))}
+function startAdmin(){
+ stopAdmin();
+ const pendingTarget=$("pendingMembers"),approvedTarget=$("approvedMembers");
+ const pendingBtn=$("showPendingBtn"),approvedBtn=$("showApprovedBtn");
+ function setTab(tab){
+  const pending=tab==="pending";
+  show("pendingMembers",pending);show("approvedMembers",!pending);
+  pendingBtn.setAttribute("aria-pressed",String(pending));
+  approvedBtn.setAttribute("aria-pressed",String(!pending));
+ }
+ pendingBtn.onclick=()=>setTab("pending");
+ approvedBtn.onclick=()=>setTab("approved");
+ setTab("pending");
+ const q=query(collection(db,"users"),orderBy("createdAt","desc"),limit(200));
+ stopMembers=onSnapshot(q,snap=>{
+  pendingTarget.replaceChildren();approvedTarget.replaceChildren();
+  let pendingCount=0,approvedCount=0;
+  snap.forEach(d=>{
+   const v=d.data();
+   if(d.id===currentUser.uid)return;
+   const row=document.createElement("div");row.className="admin-row";
+   const info=document.createElement("span");
+   const registered=v.createdAt?.toDate?v.createdAt.toDate().toLocaleDateString("en-GB"):"Date unavailable";
+   info.textContent=(v.displayName||"Member")+" — "+(v.email||"")+" · Registered "+registered;
+   if(v.approved===true){
+    approvedCount++;
+    const approvedDate=v.approvedAt?.toDate?v.approvedAt.toDate().toLocaleDateString("en-GB"):"Approval date unavailable";
+    const date=document.createElement("span");date.className="muted small";date.textContent="Approved "+approvedDate;
+    row.append(info,date);approvedTarget.append(row);
+   }else{
+    pendingCount++;
+    const btn=document.createElement("button");btn.className="lw-btn";btn.textContent="Approve";
+    btn.onclick=async()=>{
+     btn.disabled=true;
+     try{
+      const m=await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
+      await m.updateDoc(doc(db,"users",d.id),{approved:true,approvedAt:serverTimestamp()});
+     }catch(e){say("Approval failed: "+e.message);btn.disabled=false}
+    };
+    row.append(info,btn);pendingTarget.append(row);
+   }
+  });
+  $("pendingCount").textContent=String(pendingCount);
+  $("approvedCount").textContent=String(approvedCount);
+  if(!pendingCount)pendingTarget.innerHTML='<div class="admin-empty">No membership requests waiting for approval.</div>';
+  if(!approvedCount)approvedTarget.innerHTML='<div class="admin-empty">No approved members to display yet.</div>';
+  $("adminDataNote").textContent="Showing up to 200 most recent member records. New registrations and approvals update automatically.";
+ },e=>{
+  say("Admin list error: "+e.message);
+  $("adminDataNote").textContent="The member list could not be loaded. Check administrator permissions.";
+ });
+}
 onAuthStateChanged(auth,async user=>{currentUser=user;stopChat?.();stopAdmin();show("authCard",!user);show("memberPanel",!!user);if(!user)return;try{await user.reload();const fresh=auth.currentUser;currentUser=fresh;const admin=fresh.email?.toLowerCase()===ADMIN_EMAIL;isCurrentAdmin=admin;const snap=await getDoc(doc(db,"users",fresh.uid));if(!snap.exists()&&!admin){say("Your member profile is missing. Please contact LIVE WIRE.");return}const data=snap.exists()?snap.data():{displayName:"LIVE WIRE Admin",approved:true};$("welcomeTitle").textContent="Welcome, "+(data.displayName||"member");show("unverifiedPanel",!fresh.emailVerified&&!admin);show("resendBtn",!fresh.emailVerified&&!admin);show("pendingPanel",fresh.emailVerified&&!data.approved&&!admin);show("chatPanel",fresh.emailVerified&&(!!data.approved||admin));show("adminPanel",admin);$("memberStatus").textContent=admin?"Administrator account":(fresh.emailVerified?(data.approved?"Membership approved":"Email verified"):"Email not yet verified");if(fresh.emailVerified&&(data.approved||admin))startChat();if(admin)startAdmin()}catch(e){say("Could not load membership status: "+e.message)}});
 </script>
 <script>
