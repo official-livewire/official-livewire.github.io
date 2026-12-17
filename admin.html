@@ -58,8 +58,8 @@ footer{text-align:center;color:#827780;font-size:11px;padding:20px}
 <button class="tile" data-page="settings"><span class="symbol">⚙️</span><strong>Settings</strong><small>Account and dashboard access</small></button>
 </div>
 <section id="page-home" class="card">
-<h2>Quick view</h2><div class="topline"><div><strong>LIVE WIRE website</strong><div class="muted">Your public website remains separate from these admin tools.</div></div><span class="status"><i class="dot"></i> CONTROL LINK NOT CONNECTED</span></div>
-<p class="hint">This first dashboard draft is a safe front end. Website switches will only be enabled after a secure backend is connected and tested.</p>
+<h2>Quick view</h2><div class="topline"><div><strong>LIVE WIRE website</strong><div class="muted">Your public website remains separate from these admin tools.</div></div><span class="status" id="quickControlStatus"><i class="dot"></i> CHECKING CONTROL LINK</span></div>
+<p class="hint">Website display controls connect to the public homepage. Automatic mode keeps the normal Caster.fm stream detection; manual mode changes the website display only.</p>
 </section>
 <section id="page-website" class="card hidden">
 <button class="back" data-home>← Dashboard</button><h1>Website controls</h1>
@@ -118,7 +118,7 @@ $("skipShow").addEventListener("click",()=>{const current=$("showChoice").value;
 $("forceOff").addEventListener("click",()=>saveSiteState({mode:"manual",isOnAir:false}));
 $("resetAuto").addEventListener("click",()=>saveSiteState({mode:"automatic",isOnAir:false,currentShow:""}));
 
-onAuthStateChanged(auth,async user=>{if(!user){$("loginCard").classList.remove("hidden");$("dashboard").classList.add("hidden");return}await user.reload();user=auth.currentUser;if(user.email?.toLowerCase()!==ADMIN_EMAIL||!user.emailVerified){await signOut(auth);message("This account is not authorised. Sign in with the verified LIVE WIRE administrator account.");return}$("loginCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("signedInAs").textContent=user.email;$("accountEmail").textContent=user.email;showPage("home");if(stopSiteControl)stopSiteControl();stopSiteControl=onSnapshot(doc(db,"siteControl","current"),snap=>{renderSiteState(snap.exists()?snap.data():{mode:"automatic",isOnAir:false,currentShow:""});$("siteControlNotice").textContent="Secure website controls connected.";},e=>{$("siteControlNotice").textContent="Website controls need the updated Firestore security rules: "+e.message})});
+onAuthStateChanged(auth,async user=>{if(!user){$("loginCard").classList.remove("hidden");$("dashboard").classList.add("hidden");return}await user.reload();user=auth.currentUser;if(user.email?.toLowerCase()!==ADMIN_EMAIL||!user.emailVerified){await signOut(auth);message("This account is not authorised. Sign in with the verified LIVE WIRE administrator account.");return}$("loginCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("signedInAs").textContent=user.email;$("accountEmail").textContent=user.email;showPage("home");if(stopSiteControl)stopSiteControl();stopSiteControl=onSnapshot(doc(db,"siteControl","current"),snap=>{renderSiteState(snap.exists()?snap.data():{mode:"automatic",isOnAir:false,currentShow:""});$("siteControlNotice").textContent="Secure website controls connected.";const quick=$("quickControlStatus");if(quick)quick.textContent="CONTROL LINK CONNECTED";},e=>{$("siteControlNotice").textContent="Website controls need the updated Firestore security rules: "+e.message;const quick=$("quickControlStatus");if(quick)quick.textContent="CONNECTION NEEDS ATTENTION"})});
 </script>
 </body>
 </html>
