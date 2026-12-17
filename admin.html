@@ -63,11 +63,12 @@ footer{text-align:center;color:#827780;font-size:11px;padding:20px}
 </section>
 <section id="page-website" class="card hidden">
 <button class="back" data-home>← Dashboard</button><h1>Website controls</h1>
-<div class="notice"><strong>Not connected yet.</strong><br>These controls are deliberately inactive until the secure website-control service is built and tested. Nothing here changes your broadcast or stream.</div>
-<h2>Website display</h2><div class="status"><i class="dot"></i> AWAITING SECURE CONNECTION</div>
-<p class="muted">Planned controls: Automatic mode, choose current show, skip to next show, force website off air and Reset to Automatic.</p>
-<p class="hint">These will change the public website display only. They will never start, stop or alter VirtualDJ, Caster.fm, Icecast, your mixer or broadcasting equipment.</p>
-<div class="panel-actions"><button class="btn" disabled>Set current show</button><button class="btn" disabled>Skip to next show</button><button class="btn secondary" disabled>Force off air</button><button class="btn secondary" disabled>Reset to automatic</button></div>
+<div id="siteControlNotice" class="notice">Connecting to secure website controls…</div>
+<h2>Website display</h2><div class="topline"><span class="status" id="siteModeStatus"><i class="dot"></i> LOADING</span><span class="status" id="siteAirStatus">WEBSITE DISPLAY</span></div>
+<p class="muted">These controls change the public website display only. They never start, stop or alter VirtualDJ, Caster.fm, Icecast, your mixer or broadcasting equipment.</p>
+<label for="showChoice">Current show</label><select id="showChoice" style="width:100%;padding:13px;border-radius:10px;border:1px solid #755735;background:#0d0a0d;color:white;margin:6px 0 13px"><option>Wednesday Wire</option><option>Feel Good Friday</option><option>Saturday Night Gold</option><option>Special Show</option></select>
+<div class="panel-actions"><button class="btn" id="saveShow">Set current show</button><button class="btn" id="skipShow">Skip to next show</button><button class="btn secondary" id="forceOff">Force website off air</button><button class="btn secondary" id="resetAuto">Reset to automatic</button></div>
+<p class="hint">Automatic mode follows the normal website status. Manual overrides stay in place until you select Reset to Automatic.</p>
 </section>
 <section id="page-shows" class="card hidden">
 <button class="back" data-home>← Dashboard</button><h1>Shows & schedule</h1><p class="muted">Your regular LIVE WIRE nights.</p>
@@ -85,9 +86,10 @@ footer{text-align:center;color:#827780;font-size:11px;padding:20px}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,doc,onSnapshot,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyCUL0CpvxPaZRdjn-hsQRSaDrjEFsr3IcY",authDomain:"live-wire-social.firebaseapp.com",projectId:"live-wire-social",storageBucket:"live-wire-social.firebasestorage.app",messagingSenderId:"685243084488",appId:"1:685243084488:web:20ba86de01811b30233ffd"};
 const ADMIN_EMAIL="dlyons184@googlemail.com";
-const app=initializeApp(firebaseConfig),auth=getAuth(app);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 function message(text){$("loginMessage").textContent=text}
 function showPage(name){["home","website","shows","settings"].forEach(p=>$("page-"+p).classList.toggle("hidden",p!==name))}
@@ -95,7 +97,28 @@ $("signIn").addEventListener("click",async()=>{message("Signing in…");$("signI
 $("signOut").addEventListener("click",()=>signOut(auth));
 document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
 document.querySelectorAll("[data-home]").forEach(btn=>btn.addEventListener("click",()=>showPage("home")));
-onAuthStateChanged(auth,async user=>{if(!user){$("loginCard").classList.remove("hidden");$("dashboard").classList.add("hidden");return}await user.reload();user=auth.currentUser;if(user.email?.toLowerCase()!==ADMIN_EMAIL||!user.emailVerified){await signOut(auth);message("This account is not authorised. Sign in with the verified LIVE WIRE administrator account.");return}$("loginCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("signedInAs").textContent=user.email;$("accountEmail").textContent=user.email;showPage("home")});
+let stopSiteControl=null,siteState={mode:"automatic",isOnAir:false,currentShow:""};
+const shows=["Wednesday Wire","Feel Good Friday","Saturday Night Gold","Special Show"];
+function renderSiteState(data){
+ siteState={...siteState,...data};
+ $("siteModeStatus").innerHTML='<i class="dot"></i> '+(siteState.mode==="manual"?"MANUAL OVERRIDE":"AUTOMATIC");
+ $("siteAirStatus").textContent=siteState.isOnAir?"WEBSITE DISPLAY: ON AIR":"WEBSITE DISPLAY: OFF AIR";
+ if(siteState.currentShow&&shows.includes(siteState.currentShow))$("showChoice").value=siteState.currentShow;
+}
+async function saveSiteState(patch){
+ const notice=$("siteControlNotice");
+ notice.textContent="Saving website display setting…";
+ try{
+  await setDoc(doc(db,"siteControl","current"),{...siteState,...patch,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email},{merge:true});
+  notice.textContent="Saved. The public website will use this setting once its display connection is published.";
+ }catch(e){notice.textContent="Could not save: "+e.message}
+}
+$("saveShow").addEventListener("click",()=>saveSiteState({mode:"manual",currentShow:$("showChoice").value,isOnAir:true}));
+$("skipShow").addEventListener("click",()=>{const current=$("showChoice").value;const i=shows.indexOf(current);const next=shows[(i+1+shows.length)%shows.length];$("showChoice").value=next;saveSiteState({mode:"manual",currentShow:next,isOnAir:true})});
+$("forceOff").addEventListener("click",()=>saveSiteState({mode:"manual",isOnAir:false}));
+$("resetAuto").addEventListener("click",()=>saveSiteState({mode:"automatic",isOnAir:false,currentShow:""}));
+
+onAuthStateChanged(auth,async user=>{if(!user){$("loginCard").classList.remove("hidden");$("dashboard").classList.add("hidden");return}await user.reload();user=auth.currentUser;if(user.email?.toLowerCase()!==ADMIN_EMAIL||!user.emailVerified){await signOut(auth);message("This account is not authorised. Sign in with the verified LIVE WIRE administrator account.");return}$("loginCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("signedInAs").textContent=user.email;$("accountEmail").textContent=user.email;showPage("home");if(stopSiteControl)stopSiteControl();stopSiteControl=onSnapshot(doc(db,"siteControl","current"),snap=>{renderSiteState(snap.exists()?snap.data():{mode:"automatic",isOnAir:false,currentShow:""});$("siteControlNotice").textContent="Secure website controls connected.";},e=>{$("siteControlNotice").textContent="Website controls need the updated Firestore security rules: "+e.message})});
 </script>
 </body>
 </html>
